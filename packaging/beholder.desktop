@@ -1,8 +1,13 @@
 [Desktop Entry]
 Type=Application
+Version=1.4
 Name=Beholder
-Comment=Linux process and NVIDIA VRAM monitor
+GenericName=Process & VRAM Monitor
+Comment=Track RAM, CPU and NVIDIA VRAM usage of processes to hunt memory leaks
 Exec=beholder
 Icon=beholder
 Terminal=false
-Categories=System;Monitor;Utility;
+Categories=System;Monitor;
+Keywords=process;memory;ram;vram;gpu;nvidia;leak;monitor;
+StartupNotify=true
+StartupWMClass=beholder

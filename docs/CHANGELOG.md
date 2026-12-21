@@ -1,3 +1,14 @@
+## [2026-12-20] Packaging: app_id + pacote .deb
+
+### Changed
+- `crates/app/src/main.rs`: viewport com `with_app_id("beholder")`, casando com `StartupWMClass` do `.desktop` (ícone certo no dock, sobretudo em Wayland).
+- `packaging/beholder.desktop`: `GenericName`, `Keywords`, `StartupNotify`, `StartupWMClass`.
+
+### Added
+- `packaging/build-deb.sh`: gera `dist/beholder_<versão>_<arch>.deb` (ícones de `assets/icons/`). Alternativa system-wide ao `install.sh`.
+- `packaging/make-icons.py`: regenera `assets/icons/beholder-<N>.png` a partir de `assets/wallpaper.jpg`.
+- Sem mudança em `04-contracts` (só empacotamento e identificação da janela).
+
 ## [2026-10-14] Version 1.0.0
 
 ### Release

@@ -36,7 +36,10 @@ fn main() {
         server.run();
     } else {
         let options = eframe::NativeOptions {
+            // app_id must match packaging/beholder.desktop (StartupWMClass) so
+            // docks/taskbars, notably on Wayland, show the Beholder icon.
             viewport: egui::ViewportBuilder::default()
+                .with_app_id("beholder")
                 .with_inner_size([1200.0, 800.0])
                 .with_min_inner_size([800.0, 600.0])
                 .with_icon(load_icon()),

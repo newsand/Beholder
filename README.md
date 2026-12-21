@@ -36,6 +36,17 @@ cargo build --release
 
 This installs the binary to `~/.local/bin/beholder`, the Beholder logo as the app icon under `~/.local/share/icons/hicolor/`, and a desktop entry to `~/.local/share/applications/beholder.desktop` so it shows up in your app launcher with the icon.
 
+### Alternative: Debian/Ubuntu `.deb` (system-wide)
+
+```bash
+./packaging/build-deb.sh
+sudo apt install ./dist/beholder_*.deb
+```
+
+The script compiles a release build and packages it with the app icon (all hicolor sizes from `assets/icons/`) and the desktop entry. Requires `dpkg-dev` (`sudo apt install dpkg-dev`). Remove with `sudo apt remove beholder`.
+
+Icons in `assets/icons/` can be regenerated from `assets/wallpaper.jpg` with `packaging/make-icons.py` (needs Pillow); run it only if the artwork changes, since it overwrites the committed icons.
+
 ## Run
 
 ### GUI Dashboard (default)
