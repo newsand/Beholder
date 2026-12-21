@@ -1,7 +1,32 @@
+## [2026-12-20] Packaging: app_id + pacote .deb
+
+### Changed
+- `crates/app/src/main.rs`: viewport com `with_app_id("beholder")`, casando com `StartupWMClass` do `.desktop` (ícone certo no dock, sobretudo em Wayland).
+- `packaging/beholder.desktop`: `GenericName`, `Keywords`, `StartupNotify`, `StartupWMClass`.
+
+### Added
+- `packaging/build-deb.sh`: gera `dist/beholder_<versão>_<arch>.deb` (ícones de `assets/icons/`). Alternativa system-wide ao `install.sh`.
+- `packaging/make-icons.py`: regenera `assets/icons/beholder-<N>.png` a partir de `assets/wallpaper.jpg`.
+- Sem mudança em `04-contracts` (só empacotamento e identificação da janela).
+
+## [2026-10-14] Version 1.0.0
+
+### Release
+- First official release, tag `v1.0.0` (Cargo workspace version `1.0.0`).
+- Release artifacts: `.tar.gz`, `.zip`, standalone binary and SHA256SUMS.
+
 ## [2026-09-21] Version 1.0.0-beta
 
 ### Changed
 - Aligned Cargo workspace version to `1.0.0-beta` to match GitHub release tag `v1.0.0-beta`.
+
+## [2026-10-14] Feature plot-shortcuts (F4 / F5)
+
+### Spec
+- `03-features/plot-shortcuts.md`: F4 recenter vista; F5 clear buffer + recenter
+- `chart-window.md`: ponteiro aos atalhos
+- `01-architecture.md`: `app/commands` no tree (nível inalterado)
+- Sem mudança em `04-contracts` (F5 = `clear_buffer`; F4 só UI)
 
 ## [2026-09-17] MODO DOC iniciado
 
